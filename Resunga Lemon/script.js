@@ -42,9 +42,14 @@ $('#app').innerHTML=p?sec(p.name,`<div class="split">${photo(p.img,p.icon,p.name
 document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+(p?'products':key)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);save();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target,d=t.dataset;
-if(t.id=='menu')t.setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+const menu=t.closest('#menu');
+if(menu){const open=$('#nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open))}
 if(d.add){cart[d.add]=(cart[d.add]||0)+1;save();t.textContent='Added ✓'}
-if(d.del){delete cart[d.del];render()}});
+if(d.del){delete cart[d.del];render()}
+if(t.closest('#nav a')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'&&$('#nav').classList.contains('open')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').focus()}
+});
 document.addEventListener('input',e=>{if(e.target.id=='q'||e.target.id=='f'){const q=$('#q').value.toLowerCase(),f=$('#f').value,r=P.filter(p=>p.name.toLowerCase().includes(q)&&(!f||p.status==f));$('#list').innerHTML=r.length?cards(r):'<p>No products match. Clear the search or choose “All statuses”.</p>'}});
 document.addEventListener('change',e=>{const id=e.target.dataset.qty;if(id){cart[id]=Math.min(999,Math.max(1,parseInt(e.target.value)||1));render()}});
 document.addEventListener('submit',async e=>{

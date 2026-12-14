@@ -42,6 +42,22 @@
   box-sizing: inherit;
 }
 
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+.split,
+.grid,
+.card,
+.pad,
+.scroll,
+form {
+  min-width: 0;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px);
@@ -461,6 +477,7 @@ footer a:hover {
   outline-offset: 3px;
 }
 
+/* Tablet: collapse navigation and preserve a clear header layout. */
 @media (max-width: 980px) {
   .bar {
     min-height: 68px;
@@ -468,11 +485,13 @@ footer a:hover {
 
   #menu {
     display: inline-flex;
+    align-items: center;
   }
 
   nav {
     display: none;
     width: 100%;
+    order: 4;
     flex-direction: column;
     align-items: stretch;
     padding: 8px 0 14px;
@@ -485,11 +504,20 @@ footer a:hover {
   nav a {
     padding: 9px 12px;
   }
+
+  .order-btn {
+    margin-left: auto;
+  }
 }
 
+/* Small tablet: stack content and shorten section spacing. */
 @media (max-width: 760px) {
   .w {
     width: min(100% - 28px, 1120px);
+  }
+
+  body {
+    font-size: 16px;
   }
 
   section {
@@ -504,11 +532,17 @@ footer a:hover {
   main > section:first-child {
     min-height: auto;
     padding-top: 52px;
+    padding-bottom: 52px;
   }
 
   .split {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .split > div:first-child,
+  .split > div:last-child {
+    width: 100%;
   }
 
   .split > .photo,
@@ -522,25 +556,81 @@ footer a:hover {
 
   footer .w {
     flex-direction: column;
+    gap: 18px;
+  }
+
+  footer p {
+    max-width: 40rem;
+  }
+
+  #q,
+  #f {
+    min-height: 48px;
+  }
+
+  .card .pad .btn {
+    margin-top: 6px;
   }
 }
 
+/* Mobile: compact header, fluid cards, and readable forms/tables. */
 @media (max-width: 520px) {
   body {
     font-size: 16px;
   }
 
   .bar {
+    position: relative;
     gap: 8px;
+    flex-wrap: nowrap;
   }
 
   .logo {
-    max-width: 150px;
+    max-width: 64px;
     line-height: 1.2;
+  }
+
+  .logo img {
+    width: 50px;
+    height: 50px;
+  }
+
+  #menu {
+    width: 44px;
+    padding-inline: 10px;
+  }
+
+  .menu-label,
+  .order-label {
+    display: none;
+  }
+
+  .order-btn {
+    min-width: 44px;
+    padding-inline: 10px;
+  }
+
+  nav {
+    position: absolute;
+    top: 68px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    z-index: 30;
+    max-height: calc(100vh - 86px);
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: var(--shadow);
   }
 
   h1 {
     font-size: clamp(2.15rem, 13vw, 3.2rem);
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 8vw, 2.2rem);
   }
 
   .grid {
@@ -551,8 +641,96 @@ footer a:hover {
     padding-inline: 14px;
   }
 
+  .card .pad .btn,
+  .card .pad .btn.alt {
+    width: 100%;
+  }
+
   .photo {
     font-size: 3.5rem;
+  }
+
+  .band::after {
+    right: -20px;
+    font-size: 8rem;
+  }
+
+  .pad {
+    padding: 18px;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select {
+    min-height: 48px;
+  }
+
+  textarea {
+    min-height: 110px;
+  }
+
+  .scroll {
+    width: 100%;
+  }
+
+  table {
+    min-width: 620px;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+
+  td input {
+    width: 68px;
+  }
+
+  footer a {
+    display: inline-block;
+    margin: 6px 14px 6px 0;
+  }
+}
+
+/* Very small phones: reduce decorative and heading sizes further. */
+@media (max-width: 360px) {
+  .w {
+    width: min(100% - 20px, 1120px);
+  }
+
+  .logo,
+  .logo img {
+    max-width: 46px;
+  }
+
+  .logo img {
+    width: 46px;
+    height: 46px;
+  }
+
+  #menu,
+  .order-btn {
+    min-width: 42px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  section {
+    padding: 36px 0;
+  }
+
+  .photo {
+    min-height: 220px;
+  }
+
+  .band::after {
+    display: none;
   }
 }
 
